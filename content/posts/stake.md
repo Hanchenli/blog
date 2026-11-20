@@ -14,7 +14,7 @@ TocOpen: false
 
 ---
 
-I haven't written a blog post in a while. Things have gotten weird since agents took off. Still, I've had some interesting thoughts about research and academia that I want to share. I'll organize them into two parts: first, why academia feels so depressing; and second, how taste will become a lost art.
+I haven't written blog posts in a while. Things have gotten weird since agents took off. Still, I've had some interesting thoughts about research and academia that I want to share. I'll organize them into two parts: first, why academia feels so depressing; and second, how taste will become a lost art.
 
 
 ## Why Academia Is So Depressing in Nov 2026
