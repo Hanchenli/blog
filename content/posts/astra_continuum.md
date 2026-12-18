@@ -42,14 +42,6 @@ Passing (`beats_reference`) requires clearing **five independent gates on all fo
 2. **p90, p95, and p99 latency** strictly below the *minimum* across three reference captures.
 3. **`paired_timing` strictly above `1.0×`**, defined as the per-instance geometric mean speedup over the fastest of the three reference captures.
 
-So what goes wrong in vanilla vLLM here? Under 48-way SWE-bench concurrency, vanilla vLLM thrashes badly. As I discussed in my earlier [KV cache agent post](../kv_agent/), when a conversation finishes a turn with a tool call, vLLM frees its KV blocks back into the LRU pool. While the container is busy running bash, vLLM's FCFS scheduler happily admits a cold conversation whose prefill evicts those warm blocks. Milliseconds later, the paused conversation comes back from bash, misses the prefix cache, and triggers a full re-prefill and preemption cascade.
-
-In [Continuum](https://arxiv.org/abs/2511.02230), we solved this by making the scheduler job-aware: it tracks each conversation's `program_id`, parses tool calls to estimate per-tool empirical duration CDFs `P(τ, f)`, and explicitly pins a finished request's KV blocks in GPU memory for an optimal TTL:
-
-> `τ* = argmax_τ [ P(τ, f) · (T · η + Prefill-Reload(r)) - τ ]`
-
-Paired with program-level FCFS and reverse-arrival unpinning to prevent memory deadlocks, the Continuum reference achieves **2.20×** over vanilla vLLM on `swe/public`, **1.50×** on `swe/hidden`, **1.10×** on `bfcl/public`, and **1.08×** on `bfcl/hidden`.
-
 ![Multi-Turn KV Cache Dynamics: Vanilla vs Continuum vs GPT-6.3 Astra](../../images/astra_continuum/fig1_kv_thrashing_vs_continuum_vs_astra63.png)
 
 *Figure 1. Multi-turn KV cache dynamics across vanilla vLLM, the Continuum paper reference, and GPT-6.3 Astra's pin-free working-set admission.*
