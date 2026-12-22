@@ -7,7 +7,7 @@ tags: ["LLM", "Inference", "Agents", "KV Cache", "vLLM", "FrontierCS", "Systems"
 categories: ["general"]
 cover:
     image: images/astra_continuum/main.png
-    alt: "Continuum Explicit TTL Pinning vs. GPT-6.3 Astra Pin-Free Admission"
+    alt: "GPT-6.3 Astra beating me"
     relative: false
 ShowToc: true
 TocOpen: false
